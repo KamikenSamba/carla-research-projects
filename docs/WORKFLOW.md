@@ -10,10 +10,6 @@
 8. CIとreviewを確認し、成功後にSquash mergeする。
 9. localの`main`へ戻り、`git pull --ff-only origin main`で同期する。
 
-CIの基準は次です。
-
-```powershell
-python -m compileall -q research_ogm_project dt_risk_prediction_project
-```
+CIの定義は `.github/workflows/ci.yml` を正本とする。現在は両プロジェクトの構文チェック、OGMのJSON設定検証、Python 3.12のオフラインpytestを実行する。ローカル確認コマンドは `AGENTS.md` を参照する。
 
 CARLA実走を行った場合は、CARLA version、map、scenario、seed、設定、結果保存先、commit hashをPull Requestまたは実験記録へ残します。
