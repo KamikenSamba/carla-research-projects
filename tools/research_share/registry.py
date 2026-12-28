@@ -154,7 +154,9 @@ def parse_run(data, folder):
     elif kind == "worktree":
         if not HEX.fullmatch(code["fingerprint"]) or not re.fullmatch(r"[a-f0-9]{40,64}",code["head"]):
             raise ValueError("invalid recorded Worktree code state")
-        code = {k:code[k] for k in ("kind","head","fingerprint")}
+        if "dirty" in code and type(code["dirty"]) is not bool:
+            raise ValueError("invalid dirty flag")
+        code = {k:code[k] for k in ("kind","head","fingerprint","dirty") if k in code}
     elif kind == "unknown":
         code = {"kind":kind,"reason":safe_text(code["reason"])}
     else:

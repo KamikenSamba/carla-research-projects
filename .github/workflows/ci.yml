@@ -21,6 +21,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Test research sharing offline
+        run: python -m unittest discover -s tools/research_share
+
       - name: Compile tracked Python sources
         run: python -m compileall -q research_ogm_project dt_risk_prediction_project
 
