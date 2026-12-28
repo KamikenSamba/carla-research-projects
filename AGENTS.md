@@ -40,6 +40,8 @@ Use `feature/`, `fix/`, `refactor/`, `docs/`, `chore/`, or `experiment/` followe
 
 ## 交通デジタルツイン研究の共有
 
+- 終了時に研究用commit・指紋・未コミット状態と実行区分を記録し、run_idごとの証跡索引を確認する。共有先・ファイル・容量・権限・ハッシュを提示して本人承認を受けるまで、研究データをpush・転送しない。GitHubは固定SHA、Driveは承認済み非公開フォルダのみ。参照不能や未共有の理由を残し、ChatGPTとMuseの独立確認は別々に記録する。
+
 - carla-research-projects の交通DT作業では、開始時に安定クローンの docs/dt_risk_prediction/research_share/OPERATION_ja.md を読む。既存の progress.py record で作業Worktreeを登録する。OGM、私的情報、鍵、元ログは対象外。
 - 作業終了・中断時に証跡のある試行は record-run で一意の run_id に登録する。未コミットの実装、失敗や未確認事項も含め、record で目的・実施日時（JST）・変更点・条件・結果・次の候補・技術的論点（review）を記録する。実機結果とオフライン検証を区別する。
 - 安定クローンの既存5分タスクで同期する。終了時に status で当該記録後の集計・送信または変更なしを確認し、変更時は verify で非公開設定と本文を再取得する。失敗時は入力を保持し原因と未共有範囲を報告する。レビュー用ボードへは投稿しない。追加実験や権限変更は別途承認を得る。

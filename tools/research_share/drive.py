@@ -74,6 +74,10 @@ def check_access(session, config: dict, file_url: str) -> None:
     ):
         raise RuntimeError("同期先の文書名、形式、場所または編集権限が承認時の条件と異なります")
 
+    check_permissions(session, config, file_url)
+
+
+def check_permissions(session, config, file_url):
     approved = {email.lower(): role for email, role in config["approved_permissions"].items()}
     actual = {}
     params = {

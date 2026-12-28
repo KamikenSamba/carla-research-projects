@@ -1,0 +1,13 @@
+﻿case,expected,actual,unknown_pairs,reason
+empty,EMPTY,EMPTY,0,
+available,CLEAR,CLEAR,0,
+missing_bbox,UNKNOWN,UNKNOWN,2,
+nonfinite,UNKNOWN,UNKNOWN,2,
+invalid_size,UNKNOWN,UNKNOWN,2,
+lost_vehicle,UNKNOWN,UNKNOWN,2,
+lost_frame,UNKNOWN,UNKNOWN,3,
+duplicate,REJECT,REJECT,,invalid or repeated actor
+wrong_actor,REJECT,REJECT,,invalid or repeated actor
+wrong_time,REJECT,REJECT,,clock mismatch
+bad_blueprint,REJECT,REJECT,,invalid or repeated actor
+bad_logical_id,REJECT,REJECT,,invalid or repeated actor

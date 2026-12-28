@@ -422,7 +422,17 @@ def collect_registry(config, start):
         path = PRIVATE / "state/worktree-observations" / (change_id + ".json")
         if not path.exists():
             write_json(path, dict(item, worktree_id=key, first_seen=stamp(start)))
-    return registry.report(worktrees, runs, notes, pending, warnings), issues
+    text = registry.report(worktrees, runs, notes, pending, warnings)
+    if "review_index" in details:
+        import evidence
+        try:
+            manifests = evidence.build(details["review_index"], runs, Path(details["data_root"]), git)
+            text += "\n" + evidence.report(manifests)
+            if not issues:
+                write_json(PRIVATE / "state/review-index.json", manifests)
+        except (OSError, KeyError, TypeError, ValueError, AttributeError, RuntimeError):
+            issues.append("証跡索引を確認できないため共有を保留。前回の索引を保持。")
+    return text, issues
 
 
 def record_research_note(repo, file):
@@ -476,7 +486,7 @@ def show_fingerprint(repo):
     if snapshot(DT,repo) != state:
         raise ValueError("コードの読み取り中にWorktreeが変更されました")
     print(json.dumps(dict(kind="worktree",head=state["commit"],fingerprint=state["fingerprint"],
-                          worktree_id=key),ensure_ascii=False))
+                          worktree_id=key,dirty=state["dirty"]),ensure_ascii=False))
     return 0
 
 
